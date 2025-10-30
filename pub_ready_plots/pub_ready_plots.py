@@ -89,9 +89,6 @@ def get_mpl_rcParams(
     if layout not in PAPER_FORMATS.keys():
         raise ValueError(f"Layout must be in {list(PAPER_FORMATS.keys())}.")
 
-    if layout not in ["icml", "aistats", "uai"] and single_col:
-        raise ValueError("Double-column is only supported for ICML, AISTATS, and UAI.")
-
     format: Style = PAPER_FORMATS[layout]
     is_poster = "poster" in layout
 
