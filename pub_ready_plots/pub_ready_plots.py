@@ -114,7 +114,7 @@ def get_mpl_rcParams(
         "ytick.major.width": format.tick_width,
     }
 
-    w = width_frac * (format.col_width if single_col else format.text_width)
+    w = width_frac / (format.col_width if single_col else format.text_width)
     h = height_frac * format.text_height
 
     return rc_params, w, h
