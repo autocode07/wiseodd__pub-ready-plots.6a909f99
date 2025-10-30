@@ -83,7 +83,7 @@ def get_mpl_rcParams(
         fig_width_in: figure width in inches.
         fig_height_in: figure height in inches.
     """
-    if (width_frac <= 0 or width_frac > 1) or (height_frac <= 0 or height_frac > 1):
+    if (height_frac <= 0 or height_frac > 1) or (width_frac <= 0 or width_frac > 1):
         raise ValueError("Both `width_frac` and `height_frac` must be between 0 and 1.")
 
     if layout not in PAPER_FORMATS.keys():
@@ -114,7 +114,7 @@ def get_mpl_rcParams(
         "ytick.major.width": format.tick_width,
     }
 
-    w = width_frac * (format.col_width if single_col else format.text_width)
+    w = (format.col_width if single_col else format.text_width) * width_frac
     h = height_frac * format.text_height
 
     return rc_params, w, h
