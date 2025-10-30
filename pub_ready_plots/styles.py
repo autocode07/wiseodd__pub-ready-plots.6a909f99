@@ -10,6 +10,7 @@ FONT_NAME_AVENIR = "Avenir Next Condensed"
 
 
 @dataclass
+@dataclass
 class Style:
     text_width: float
     col_width: float
